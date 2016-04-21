@@ -197,7 +197,7 @@ var entity = new postModel({
 	ModifyTime: new Date()
 });
 ```
-调用对象方法 [save](http://mongoosejs.com/docs/api.html#model_Model-save) 插入该文档。
+调用对象方法 [save](http://mongoosejs.com/docs/api.html#model_Model-save) 插入该文档：
 
 > https://github.com/eshengsky/iBlog2/blob/master/proxy/post.js#L321-L326
 
@@ -225,7 +225,7 @@ categoryModel.collection.insert(jsonArray, function (err) {
 });
 ```
 #### 更新文档
-使用 [update](http://mongoosejs.com/docs/api.html#model_Model.update) 或者 [findOneAndUpdate](http://mongoosejs.com/docs/api.html#model_Model.findOneAndUpdate) 来更新文档。
+使用 [update](http://mongoosejs.com/docs/api.html#model_Model.update) 或者 [findOneAndUpdate](http://mongoosejs.com/docs/api.html#model_Model.findOneAndUpdate) 更新文档。
 
 > https://github.com/eshengsky/iBlog2/blob/master/proxy/post.js#L130-L132
 
