@@ -8,9 +8,9 @@ iBlog2/          --> 项目根目录
   proxy/         --> 关联routes和models，存放注意业务逻辑
   public/        --> 存放前端文件
     images/      --> 存放站点用到的图片
-    javascripts  --> 存放自定义脚本文件
+    javascripts/ --> 存放自定义脚本文件
     libs/        --> 存放第三方包
-    stylesheets  --> 存放自定义样式表文件
+    stylesheets/ --> 存放自定义样式表文件
     uploads/     --> 存放上传文件
   routes/        --> 存放路由文件
   test/          --> 存放测试脚本文件
