@@ -1,4 +1,8 @@
 Node.js 下可以使用 [node_redis](https://github.com/NodeRedis/node_redis) 客户端来操作 Redis.
+#### 安装 Redis
+```Shell
+$ npm install --save redis
+```
 #### 连接 Redis
 
 > https://github.com/eshengsky/iBlog2/blob/master/utility/redisClient.js#L1-L7
