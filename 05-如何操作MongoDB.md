@@ -1,5 +1,10 @@
 Node.js 操作 [MongoDB](https://www.mongodb.org/)，可以使用 MongoDB 自家为 Node.js 开发的驱动 [node-mongodb-native](https://github.com/mongodb/node-mongodb-native)，也可以使用 [Mongoose](http://mongoosejs.com/)，后者是一个 ORM 框架，更能体现面向对象的思想，但性能逊于前者。  
 iBlog2 使用 Mongoose 来操作 MongoDB，并搭配模块 [mongoose-schema-extend](https://github.com/briankircho/mongoose-schema-extend) 创建每一个数据模型的基类。
+#### 安装 mongoose & mongoose-schema-extend
+```Shell
+$ npm install --save mongoose
+$ npm install --save mongoose-schema-extend
+```
 #### 连接 MongoDB
 > https://github.com/eshengsky/iBlog2/blob/master/models/db.js#L1-L10
 
