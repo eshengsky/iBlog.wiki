@@ -2,6 +2,7 @@
 > https://github.com/eshengsky/iBlog2/blob/master/daemon.js#L4-L15
 
 ```js
+var numCPUs = require('os').cpus().length;
 if (cluster.isMaster) {
     var worker;
     //遍历CPU核心数
