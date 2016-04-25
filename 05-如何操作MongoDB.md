@@ -260,3 +260,5 @@ categoryModel.remove(function (err) {
     //...
 }
 ```
+#### 关于事务
+MongoDB 自身并不提供事务，如果你需要使用事务的功能，可以自己监听错误并及时回滚，或者直接使用 [mongoose-transaction](https://github.com/anand-io/mongoose-transaction)。
