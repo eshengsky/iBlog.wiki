@@ -5,7 +5,7 @@ iBlog2/          --> 项目根目录
   config/        --> 存放配置文件
   models/        --> 存放数据实体文件
   proxy/         --> 关联routes和models，存放主要业务逻辑
-  public/        --> 存放前端文件
+  public/        --> 存放前端静态资源文件
     images/      --> 存放站点用到的图片
     javascripts/ --> 存放自定义脚本文件
     libs/        --> 存放第三方包
