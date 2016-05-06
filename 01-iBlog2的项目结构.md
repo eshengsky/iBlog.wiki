@@ -4,7 +4,7 @@ iBlog2/          --> 项目根目录
   bin/           --> 存放命令行代码文件
   config/        --> 存放配置文件
   models/        --> 存放数据实体文件
-  proxy/         --> 关联routes和models，存放注意业务逻辑
+  proxy/         --> 关联routes和models，存放主要业务逻辑
   public/        --> 存放前端文件
     images/      --> 存放站点用到的图片
     javascripts/ --> 存放自定义脚本文件
