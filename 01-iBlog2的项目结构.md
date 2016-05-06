@@ -3,7 +3,6 @@ iBlog2 的项目结构大致如下：
 iBlog2/          --> 项目根目录
   bin/           --> 存放命令行代码文件
   config/        --> 存放配置文件
-  doc/           --> 存放项目文档
   models/        --> 存放数据实体文件
   proxy/         --> 关联routes和models，存放注意业务逻辑
   public/        --> 存放前端文件
