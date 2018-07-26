@@ -5,19 +5,13 @@ $ npm install --save redis
 ```
 #### 连接 Redis
 
-> https://github.com/eshengsky/iBlog2/blob/master/utility/redisClient.js#L1-L7
+> https://github.com/eshengsky/iBlog2/blob/master/utility/redisClient.js#L7
 
 ```js
-var redis = require('redis');
-var config = require('../config');
-var client = redis.createClient(config.RedisPort, config.RedisHost);
-client.on('error', function (err) {
-    console.error('Redis连接错误: ' + err);
-    process.exit(1);
-});
+var client = redis.createClient(config.redis.port || 6379, config.redis.host || 'localhost');
 ```
 #### 读取缓存
-> https://github.com/eshengsky/iBlog2/blob/master/utility/redisClient.js#L28-L40
+> https://github.com/eshengsky/iBlog2/blob/master/utility/redisClient.js#L42-L53
 
 ```js
 /**
@@ -26,6 +20,10 @@ client.on('error', function (err) {
  * @param callback 回调函数
  */
 exports.getItem = function (key, callback) {
+    if (!redisEnable) {
+        return callback(null, null);
+    }
+
     client.get(key, function (err, reply) {
         if (err) {
             return callback(err);
@@ -36,7 +34,7 @@ exports.getItem = function (key, callback) {
 ```
 #### 写入缓存
 
-> https://github.com/eshengsky/iBlog2/blob/master/utility/redisClient.js#L9-L26
+> https://github.com/eshengsky/iBlog2/blob/master/utility/redisClient.js#L21-L35
 
 ```js
 /**
@@ -47,6 +45,10 @@ exports.getItem = function (key, callback) {
  * @param callback 回调函数
  */
 exports.setItem = function (key, value, expired, callback) {
+    if (!redisEnable) {
+        return callback(null);
+    }
+
     client.set(key, JSON.stringify(value), function (err) {
         if (err) {
             return callback(err);
@@ -60,7 +62,7 @@ exports.setItem = function (key, value, expired, callback) {
 ```
 #### 删除缓存
 
-> https://github.com/eshengsky/iBlog2/blob/master/utility/redisClient.js#L42-L54
+> https://github.com/eshengsky/iBlog2/blob/master/utility/redisClient.js#L60-L71
 
 ```js
 /**
@@ -69,6 +71,10 @@ exports.setItem = function (key, value, expired, callback) {
  * @param callback 回调函数
  */
 exports.removeItem = function (key, callback) {
+    if (!redisEnable) {
+        return callback(null);
+    }
+
     client.del(key, function (err) {
         if (err) {
             return callback(err);
@@ -77,45 +83,44 @@ exports.removeItem = function (key, callback) {
     });
 };
 ```
-#### 一个读写缓存的例子
+#### 一个完整的例子
 
-> https://github.com/eshengsky/iBlog2/blob/master/proxy/category.js#L37-L72
+> https://github.com/eshengsky/iBlog2/blob/master/proxy/category.js#L21-L55
 
 ```js
-//缓存的key名称
-var cache_key = isAll ? 'categories_all' : 'categories';
+// 缓存的key名称
+const cache_key = 'categories';
 if (cached) {
-	//尝试读取缓存
-	redisClient.getItem(cache_key, function (err, categories) {
-		//读取缓存出错
-		if (err) {
-			return callback(err);
-		}
-		//缓存中有数据
-		if (categories) {
-			return callback(null, categories);
-		}
-		//缓存中没有数据，则从数据库中读取
-		categoryModel.find(function (err, categories) {
-			//读取数据库出错
-			if (err) {
-				return callback(err);
-			}
-			if (isAll) {
-				categories.unshift(cateAll);
-				categories.push(cateOther);
-			}
-			//从数据库中读到数据
-			if (categories) {
-				//将数据塞入缓存
-				redisClient.setItem(cache_key, categories, redisClient.defaultExpired, function (err) {
-					if (err) {
-						return callback(err);
-					}
-				})
-			}
-			return callback(null, categories);
-		});
-	});
-}
+    // 尝试读取缓存
+    redisClient.getItem(cache_key, (err, categories) => {
+        // 读取缓存出错
+        if (err) {
+            return callback(err);
+        }
+
+        // 缓存中有数据
+        if (categories) {
+            return callback(null, categories);
+        }
+
+        // 缓存中没有数据，则从数据库中读取
+        categoryModel.find((err, categories) => {
+            // 读取数据库出错
+            if (err) {
+                return callback(err);
+            }
+
+            // 从数据库中读到数据
+            if (categories) {
+                // 将数据塞入缓存
+                redisClient.setItem(cache_key, categories, redisClient.defaultExpired, err => {
+                    if (err) {
+                        return callback(err);
+                    }
+                });
+            }
+            return callback(null, categories);
+        });
+    });
+} 
 ```
