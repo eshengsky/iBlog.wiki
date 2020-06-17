@@ -1,16 +1,18 @@
-Welcome to the iBlog2 wiki! 
+Welcome to the iBlog wiki! 
 
  
-Wiki 整理了 iBlog2 中涉及 Node.js 及部分前端技术的基本功能与知识点，适合新手学习、备查。  
-示例代码一般都引用自 iBlog2 项目自身。  
+Wiki 整理了 iBlog 中涉及 Node.js 及部分前端技术的基本功能与知识点，适合新手学习、备查。  
+示例代码一般都引用自 iBlog 项目自身。  
+
+**注意：该 Wiki 仅适用于 [v1](https://github.com/eshengsky/iBlog/tree/v1.0.0) 版本。**
 
 下载 Wiki 到本地：
 ```Shell
-git clone https://github.com/eshengsky/iBlog2.wiki.git
+git clone https://github.com/eshengsky/iBlog.wiki.git
 ```
 
 #### 目录
-* [[iBlog2的项目结构|01-iBlog2的项目结构]]
+* [[iBlog的项目结构|01-iBlog的项目结构]]
 * [[如何利用多核CPU|02-如何利用多核CPU]]
 * [[如何创建守护进程|03-如何创建守护进程]]
 * [[如何使用自定义模块|04-如何使用自定义模块]]
